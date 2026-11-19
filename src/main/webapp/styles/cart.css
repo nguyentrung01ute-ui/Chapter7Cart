@@ -1,0 +1,32 @@
+body {
+    font-family: Arial;
+    font-side: 85%;
+    margin-left:2em;
+    margin-right:2em;
+}
+
+h1 {
+    font-size: 140%;
+    color: teal;
+    margin-bottom: .5em;
+}
+
+table {
+    border: 1px solid black;
+    border-collapse: collapse;
+    width: 50em;
+}
+
+th, td {
+    border: 1px solid black;
+    border-collapse: left;
+    padding: .5em;
+}
+
+.right {
+    text-align: right;
+}
+
+#quantity {
+    width: 2em;
+}
