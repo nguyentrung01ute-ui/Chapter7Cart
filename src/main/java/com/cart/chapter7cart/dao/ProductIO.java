@@ -1,16 +1,18 @@
 package com.cart.chapter7cart.dao;
 
 import com.cart.chapter7cart.model.Product;
-
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.StringTokenizer;
 
 public class ProductIO {
-    public static List<Product> getProducts(String filePath) {
-        List<Product> products = new ArrayList<>();
+    public static ArrayList<Product> getProducts(String filePath) {
+        ArrayList<Product> products = new ArrayList<>();
 
         if (filePath == null) {
             return products;
@@ -38,7 +40,7 @@ public class ProductIO {
         } catch (IOException | NumberFormatException e) {
             e.printStackTrace();
         }
-        return  products;
+        return products;
     }
 
     public static Product getProduct(String code, String filePath) {

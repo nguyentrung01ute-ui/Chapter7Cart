@@ -1,8 +1,33 @@
 body {
-    font-family: Arial;
-    font-side: 85%;
-    margin-left:2em;
-    margin-right:2em;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 85%;
+    margin-left: 2em;
+    margin-right: 2em;
+    line-height: 1.5;
+}
+
+.top-nav {
+    margin-top: 1em;
+    margin-bottom: 1.5em;
+    padding-bottom: 0.6em;
+    border-bottom: 2px solid teal;
+}
+
+.top-nav a {
+    display: inline-block;
+    margin-right: 1em;
+    padding: 0.35em 0.8em;
+    background-color: #f0f8f8;
+    border: 1px solid teal;
+    border-radius: 4px;
+    color: teal;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.top-nav a:hover {
+    background-color: teal;
+    color: white;
 }
 
 h1 {
@@ -11,22 +36,85 @@ h1 {
     margin-bottom: .5em;
 }
 
+h2 {
+    font-size: 120%;
+    color: teal;
+    margin-bottom: .4em;
+}
+
+label {
+    float: left;
+    width: 7em;
+    margin-bottom: 0.5em;
+    font-weight: bold;
+}
+
+input[type="text"], input[type="email"] {
+    width: 15em;
+    margin-left: 0.5em;
+    margin-bottom: 0.5em;
+    padding: 0.25em;
+}
+
+.qty-form input[type="text"] {
+    width: 2.5em;
+    margin-left: 0;
+    margin-bottom: 0;
+    margin-right: 0.3em;
+}
+
+br {
+    clear: both;
+}
+
+.pad_top {
+    padding-top: 0.25em;
+}
+
+.margin_left {
+    margin-left: 0.5em;
+}
+
+.error-msg {
+    color: #c0392b;
+}
+
 table {
     border: 1px solid black;
     border-collapse: collapse;
     width: 50em;
+    margin-bottom: 1em;
 }
 
 th, td {
     border: 1px solid black;
-    border-collapse: left;
+    text-align: left;
     padding: .5em;
 }
 
-.right {
+.right, .text-right {
     text-align: right;
 }
 
 #quantity {
-    width: 2em;
+    width: 2.5em;
+}
+
+.cart-total {
+    font-weight: bold;
+    margin: 0.75em 0;
+}
+
+.cart-actions {
+    margin-top: 1em;
+}
+
+.cart-actions form {
+    margin-bottom: 0.5em;
+}
+
+.footer {
+    margin-top: 2em;
+    color: #555;
+    font-size: 90%;
 }

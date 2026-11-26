@@ -1,0 +1,12 @@
+com\cart\chapter7cart\controller\DownloadServlet.class
+com\cart\chapter7cart\resources\JakartaEE10Resource.class
+com\cart\chapter7cart\model\LineItem.class
+com\cart\chapter7cart\dao\UserIO.class
+com\cart\chapter7cart\JakartaRestConfiguration.class
+com\cart\chapter7cart\model\User.class
+com\cart\chapter7cart\model\Product.class
+com\cart\chapter7cart\controller\ProductsServlet.class
+com\cart\chapter7cart\controller\CartServlet.class
+com\cart\chapter7cart\util\CookieUtil.class
+com\cart\chapter7cart\model\Cart.class
+com\cart\chapter7cart\dao\ProductIO.class

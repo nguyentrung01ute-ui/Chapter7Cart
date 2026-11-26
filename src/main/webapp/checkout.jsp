@@ -11,15 +11,15 @@
             <tr>
                 <th>Quantity</th>
                 <th>Description</th>
-                <th class="text-right">Price</th>
-                <th class="text-right">Amount</th>
+                <th class="right">Price</th>
+                <th class="right">Amount</th>
             </tr>
             <c:forEach var="item" items="${orderCart.items}">
                 <tr>
-                    <td>${item.quantity}</td>
-                    <td><c:out value="${item.product.description}"/></td>
-                    <td class="text-right">${item.product.priceCurrencyFormat}</td>
-                    <td class="text-right">${item.totalCurrencyFormat}</td>
+                    <td><c:out value='${item.quantity}'/></td>
+                    <td><c:out value='${item.product.description}'/></td>
+                    <td class="right">${item.product.priceCurrencyFormat}</td>
+                    <td class="right">${item.totalCurrencyFormat}</td>
                 </tr>
             </c:forEach>
         </table>

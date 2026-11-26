@@ -1,20 +1,19 @@
 package com.cart.chapter7cart.controller;
+
 import com.cart.chapter7cart.dao.ProductIO;
 import com.cart.chapter7cart.model.Cart;
 import com.cart.chapter7cart.model.LineItem;
 import com.cart.chapter7cart.model.Product;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.List;
 
-@WebServlet("/cart")
 public class CartServlet extends HttpServlet {
 
     @Override
@@ -32,17 +31,16 @@ public class CartServlet extends HttpServlet {
         String path = sc.getRealPath("/WEB-INF/products.txt");
 
         if ("shop".equals(action)) {
-            List<Product> products = ProductIO.getProducts(path);
-            request.setAttribute("products", products);
-            sc.getRequestDispatcher("/shop.jsp").forward(request, response);
+            ArrayList<Product> products = ProductIO.getProducts(path);
+            request.getSession().setAttribute("products", products);
+            sc.getRequestDispatcher("/index.jsp").forward(request, response);
         } else if ("view".equals(action)) {
             sc.getRequestDispatcher("/cart.jsp").forward(request, response);
         } else if ("add".equals(action)) {
-            // Hỗ trợ thêm nhanh nếu gọi qua link GET kiểu cart?action=add&productCode=8601
             handleAdd(request, path);
             response.sendRedirect(request.getContextPath() + "/cart?action=view");
         } else {
-            response.sendRedirect(request.getContextPath() + "/cart?action=shop");
+            response.sendRedirect(request.getContextPath() + "/loadProducts");
         }
     }
 
@@ -61,7 +59,7 @@ public class CartServlet extends HttpServlet {
         String path = sc.getRealPath("/WEB-INF/products.txt");
 
         if ("shop".equals(action)) {
-            response.sendRedirect(request.getContextPath() + "/cart?action=shop");
+            response.sendRedirect(request.getContextPath() + "/loadProducts");
         } else if ("add".equals(action)) {
             handleAdd(request, path);
             response.sendRedirect(request.getContextPath() + "/cart?action=view");
@@ -74,7 +72,7 @@ public class CartServlet extends HttpServlet {
         } else if ("checkout".equals(action)) {
             handleCheckout(request, response, sc);
         } else {
-            response.sendRedirect(request.getContextPath() + "/cart?action=shop");
+            response.sendRedirect(request.getContextPath() + "/loadProducts");
         }
     }
 
@@ -86,7 +84,6 @@ public class CartServlet extends HttpServlet {
         }
 
         HttpSession session = request.getSession();
-        // Đồng bộ trên Session ID đã intern() để an toàn khi user mở nhiều tab (Slide 15-16)
         final Object lock = session.getId().intern();
         synchronized (lock) {
             Cart cart = getOrCreateCart(session);
@@ -104,8 +101,10 @@ public class CartServlet extends HttpServlet {
         int quantity;
         try {
             quantity = Integer.parseInt(quantityStr != null ? quantityStr.trim() : "1");
+            if (quantity < 0) {
+                quantity = 1;
+            }
         } catch (NumberFormatException e) {
-            // Nếu người dùng nhập chữ không phải số -> giữ tối thiểu là 1 để không crash
             quantity = 1;
         }
 
@@ -113,7 +112,11 @@ public class CartServlet extends HttpServlet {
         final Object lock = session.getId().intern();
         synchronized (lock) {
             Cart cart = getOrCreateCart(session);
-            cart.updateItem(productCode, quantity);
+            if (quantity == 0) {
+                cart.removeItem(productCode);
+            } else {
+                cart.updateItem(productCode, quantity);
+            }
             session.setAttribute("cart", cart);
         }
     }
@@ -141,10 +144,8 @@ public class CartServlet extends HttpServlet {
                 return;
             }
             orderCart = cart;
-            // Xóa giỏ hàng khỏi session sau khi đã xác nhận đặt hàng
             session.removeAttribute("cart");
         }
-        // Đẩy sang request scope để checkout.jsp hiển thị tóm tắt hóa đơn vừa đặt
         request.setAttribute("orderCart", orderCart);
         sc.getRequestDispatcher("/checkout.jsp").forward(request, response);
     }
@@ -157,7 +158,6 @@ public class CartServlet extends HttpServlet {
         return cart;
     }
 
-    // Cung cấp ${currentYear} cho /includes/footer.jsp
     private void setCurrentYear(HttpServletRequest request) {
         int currentYear = Calendar.getInstance().get(Calendar.YEAR);
         request.setAttribute("currentYear", currentYear);

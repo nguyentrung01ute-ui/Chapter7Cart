@@ -14,8 +14,8 @@
                 <tr>
                     <th>Quantity</th>
                     <th>Description</th>
-                    <th class="text-right">Price</th>
-                    <th class="text-right">Amount</th>
+                    <th class="right">Price</th>
+                    <th class="right">Amount</th>
                     <th>&nbsp;</th>
                 </tr>
                 <c:forEach var="item" items="${sessionScope.cart.items}">
@@ -23,24 +23,33 @@
                         <td>
                             <form class="qty-form" action="cart" method="post">
                                 <input type="hidden" name="action" value="update">
-                                <input type="hidden" name="productCode" value="${item.product.code}">
-                                <input type="text" name="quantity" value="${item.quantity}">
+                                <input type="hidden" name="productCode" value="<c:out value='${item.product.code}'/>">
+                                <input type="text" name="quantity" id="quantity" value="<c:out value='${item.quantity}'/>">
                                 <input type="submit" value="Update">
                             </form>
                         </td>
-                        <td><c:out value="${item.product.description}"/></td>
-                        <td class="text-right">${item.product.priceCurrencyFormat}</td>
-                        <td class="text-right">${item.totalCurrencyFormat}</td>
+                        <td><c:out value='${item.product.description}'/></td>
+                        <td class="right">${item.product.priceCurrencyFormat}</td>
+                        <td class="right">${item.totalCurrencyFormat}</td>
                         <td>
                             <form action="cart" method="post">
                                 <input type="hidden" name="action" value="remove">
-                                <input type="hidden" name="productCode" value="${item.product.code}">
-                                <input type="submit" value="Remove Item" class="btn-danger">
+                                <input type="hidden" name="productCode" value="<c:out value='${item.product.code}'/>">
+                                <input type="submit" value="Remove Item">
                             </form>
                         </td>
                     </tr>
                 </c:forEach>
             </table>
+
+            <c:choose>
+                <c:when test="${sessionScope.cart.count == 1}">
+                    <p>You have 1 item in your cart.</p>
+                </c:when>
+                <c:otherwise>
+                    <p>You have <c:out value='${sessionScope.cart.count}'/> items in your cart.</p>
+                </c:otherwise>
+            </c:choose>
 
             <div class="cart-total">
                 Total: ${sessionScope.cart.totalCurrencyFormat}
